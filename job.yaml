@@ -1,0 +1,23 @@
+# ПЕЧАТЬ 11 — ДЕЛО
+# Архивариус должен внести запись в летопись, но что-то мешает.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: archivist
+  labels:
+    quest: seal-11
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        quest: seal-11
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: archivist
+          image: busybox:1.36
+          command: ["sh", "-c", "slep 1 && echo $MSG_B64 | base64 -d"]
+          env:
+            - name: MSG_B64
+              value: "0J/QldCn0JDQotCsIDExINCh0J3Qr9Ci0JAK0KTQoNCQ0JPQnNCV0J3QoiBYSTogcHJpc20KS1VCRQo="
